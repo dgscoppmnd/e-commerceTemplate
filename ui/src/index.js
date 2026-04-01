@@ -3,10 +3,19 @@ import ReactDOM from 'react-dom';
 import './index.css';
 import App from './App';
 import * as serviceWorker from './serviceWorker';
+import { createBrowserRouter, RouterProvider} from "react-router-dom";
+const browserHistory = createBrowserRouter({
+  path: "/",
+  element: <Login />
+},
+{
+  path: "/signup",
+  element: <Signup />
+});
 
 ReactDOM.render(
     <React.StrictMode>
-      <App />
+      <RouterProvider router = {router} />
     </React.StrictMode>,
   document.getElementById('root')
 );
